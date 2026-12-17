@@ -26,7 +26,8 @@
     window.addEventListener('scroll', aoRolar, { passive: true });
     aoRolar();
 
-    var links = Array.prototype.slice.call(document.querySelectorAll('.menu a'));
+    // só os links pra uma seção desta página (nas páginas de serviço, o menu leva pra página principal)
+    var links = Array.prototype.filter.call(document.querySelectorAll('.menu a'), function (a) { return /^#/.test(a.getAttribute('href')); });
     if ('IntersectionObserver' in window) {
         var secoes = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
         var vigiaSecao = new IntersectionObserver(function (entradas) {
@@ -208,6 +209,12 @@
                 setTimeout(function () { campo.nome.focus({ preventScroll: true }); }, 0);
             });
         });
+        // vindo de uma página de serviço (../?tipo=Casamento#contato), o tipo já chega escolhido
+        var pedido0 = new URLSearchParams(location.search).get('tipo');
+        if (pedido0 && Array.prototype.some.call(campo.tipo.options, function (o) { return o.value === pedido0; })) {
+            campo.tipo.value = pedido0;
+            history.replaceState(null, '', location.pathname + location.hash);
+        }
         campo.tipo.addEventListener('change', function () { aviso.textContent = ''; });
         campo.nome.addEventListener('input', function () {
             if (campo.nome.value.trim()) { campo.nome.removeAttribute('aria-invalid'); erroNome.hidden = true; }
@@ -252,6 +259,12 @@
         var podeMorfar = function () { return typeof document.startViewTransition === 'function' && !poucoMovimento.matches; };
         var semErro = function () {};
 
+        // a versão grande: em AVIF se o navegador já escolheu o AVIF pra miniatura (veja o <picture>)
+        var grande = function (q) {
+            var g = q.dataset.grande;
+            var mini = q.querySelector('img');
+            return /\.avif$/.test(mini.currentSrc || '') ? g.replace(/\.jpg$/, '.avif') : g;
+        };
         // a versão grande entra no lugar quando termina de carregar
         var carregaGrande = function (q, este) {
             var nova = new Image();
@@ -261,7 +274,7 @@
                 foto.src = nova.src;
                 requestAnimationFrame(function () { foto.classList.remove('trocando'); });
             };
-            nova.src = q.dataset.grande;
+            nova.src = grande(q);
         };
         var mostra = function (k, abrindo) {
             atual = (k + quadros.length) % quadros.length;
@@ -281,7 +294,7 @@
                 foto.classList.add('trocando');
             }
             carregaGrande(q, este);
-            new Image().src = quadros[(atual + 1) % quadros.length].dataset.grande;
+            new Image().src = grande(quadros[(atual + 1) % quadros.length]);
         };
 
         var abre = function (k) {
@@ -352,5 +365,25 @@
             if (!arrastou && ev.target === visor) fecha();
             arrastou = false;
         });
+    }
+
+    // ---------- O "Consultar data" preso no pé da tela (o CSS só mostra no celular) ----------
+    // Fica escondido enquanto aparece na tela qualquer parte com data-esconde-fixo
+    // (a capa, o formulário, o rodapé): ou seja, aparece depois da capa e some perto do contato.
+    var fixo = document.getElementById('fixo-contato');
+    var alvos = Array.prototype.slice.call(document.querySelectorAll('[data-esconde-fixo]'));
+    if (fixo && alvos.length && 'IntersectionObserver' in window) {
+        fixo.hidden = false;
+        fixo.tabIndex = -1;
+        fixo.setAttribute('aria-hidden', 'true');
+        var visiveis = new Set();
+        var vigiaFixo = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) { if (e.isIntersecting) visiveis.add(e.target); else visiveis.delete(e.target); });
+            var mostra = visiveis.size === 0;
+            fixo.classList.toggle('aparece', mostra);
+            fixo.tabIndex = mostra ? 0 : -1;
+            if (mostra) fixo.removeAttribute('aria-hidden'); else fixo.setAttribute('aria-hidden', 'true');
+        });
+        alvos.forEach(function (a) { vigiaFixo.observe(a); });
     }
 })();
