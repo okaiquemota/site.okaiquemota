@@ -20,6 +20,23 @@
         if (idade > 0 && idade < 130) el.textContent = idade;
     });
 
+    // Sem palavra sozinha na última linha: as duas últimas palavras de cada parágrafo andam juntas
+    // (espaço inquebrável). O CSS já pede text-wrap: pretty, mas o Firefox ainda não faz isso.
+    function semViuva(el) {
+        if (el.closest('.visualmente-escondido')) return;
+        var nos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+        while ((n = w.nextNode())) if (!n.parentElement.closest('.visualmente-escondido')) nos.push(n);
+        if (nos.map(function (x) { return x.data; }).join('').trim().split(/\s+/).length < 4) return;
+        for (var i = nos.length - 1; i >= 0; i--) {
+            var t = nos[i].data.replace(/\s+$/, ''), k = t.lastIndexOf(' ');
+            if (k < 0) { if (t.length) return; continue; }
+            if (t.length - k > 16) return;
+            nos[i].data = t.slice(0, k) + '\u00a0' + t.slice(k + 1) + nos[i].data.slice(t.length);
+            return;
+        }
+    }
+    document.querySelectorAll('main p, main dd, main dt, main li').forEach(semViuva);
+
     // ---------- Topo: ganha uma linha ao rolar; o link acompanha a seção ----------
     var topo = document.querySelector('.topo');
     function aoRolar() { topo.classList.toggle('rolou', window.scrollY > 8); }

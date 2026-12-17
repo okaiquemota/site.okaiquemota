@@ -112,6 +112,8 @@ main:focus { outline: none; }
 /* ---------- Sobre ---------- */
 .sobre-texto { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 660px; margin-inline: auto; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.65; text-align: center; text-wrap: pretty; }
 .sobre-abre { font-size: clamp(25px, 2.8vw, 32px); line-height: 1.3; text-wrap: balance; }
+/* Texto centrado fica melhor equilibrado; onde não há text-wrap: pretty (Firefox), as linhas se dividem por igual */
+@supports not (text-wrap: pretty) { .sobre-texto p { text-wrap: balance; } }
 
 /* ---------- Trabalhos: cada trabalho é um filme ----------
    Sem JavaScript, no celular e para quem pediu menos movimento: uma faixa que se arrasta de lado.
