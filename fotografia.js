@@ -197,6 +197,9 @@
         var campo = form.elements;
         var erroNome = document.getElementById('erro-nome');
         var aviso = document.getElementById('aviso-form');
+        // tira e põe a classe de novo, pra animação rodar outra vez
+        var reacende = function (el, classe) { el.classList.remove(classe); void el.offsetWidth; el.classList.add(classe); };
+        var avisa = function (texto) { aviso.textContent = texto; if (texto) reacende(aviso, 'chega'); };
         var hoje = new Date();
         campo.data.min = [hoje.getFullYear(), String(hoje.getMonth() + 1).padStart(2, '0'), String(hoje.getDate()).padStart(2, '0')].join('-');
 
@@ -204,7 +207,7 @@
         document.querySelectorAll('.servico [data-tipo]').forEach(function (a) {
             a.addEventListener('click', function () {
                 campo.tipo.value = a.dataset.tipo;
-                aviso.textContent = 'Tipo de foto escolhido: ' + a.dataset.tipo + '.';
+                avisa('Tipo de foto escolhido: ' + a.dataset.tipo + '.');
                 setTimeout(function () { campo.nome.focus({ preventScroll: true }); }, 0);
             });
         });
@@ -219,6 +222,7 @@
             if (!v('nome')) {
                 campo.nome.setAttribute('aria-invalid', 'true');
                 erroNome.hidden = false;
+                reacende(campo.nome, 'treme');
                 campo.nome.focus();
                 return;
             }
@@ -232,7 +236,7 @@
                 'Local: ' + (v('local') || 'a combinar')
             ];
             var url = 'https://wa.me/' + form.dataset.whats + '?text=' + encodeURIComponent(linhas.join('\n'));
-            aviso.textContent = 'Abrindo o WhatsApp…';
+            avisa('Abrindo o WhatsApp…');
             var janela = window.open(url, '_blank');
             if (janela) janela.opener = null;
             else location.href = url;
