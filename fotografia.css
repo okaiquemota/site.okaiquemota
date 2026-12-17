@@ -131,15 +131,19 @@ main:focus { outline: none; }
 .filme-progresso { position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--tinta); transform: scaleX(var(--visto, 0)); transform-origin: left; }
 
 /* preso: o palco ocupa a tela (embaixo do topo) e a faixa anda dentro dele */
-.filme.preso { --h: min(calc(var(--alto) - var(--topo) - 190px), 780px); height: calc(var(--alto) - var(--topo) + var(--percurso, 0px)); view-timeline: --filme block; view-timeline-inset: var(--topo) 0px; }
+.filme.preso { --h: min(calc(var(--alto) - var(--topo) - 190px), 780px); height: calc(var(--alto) - var(--topo) + var(--rolagem, var(--percurso, 0px))); view-timeline: --filme block; view-timeline-inset: var(--topo) 0px; }
 .preso .filme-palco { position: sticky; top: var(--topo); display: flex; flex-direction: column; justify-content: center; height: calc(var(--alto) - var(--topo)); overflow: clip; container-type: inline-size; }
 .preso .faixa { width: max-content; gap: 14px; overflow: visible; scroll-snap-type: none; padding-bottom: 0; will-change: transform; }
 .preso .quadro { width: auto; height: var(--h); aspect-ratio: 4 / 5; }
 .preso .legenda { margin-top: 22px; }
+/* a faixa sai devagar, ganha velocidade e freia devagar antes de soltar a página (curva de seno, a
+   mesma do fotografia.js). Para a velocidade do meio não ficar maior, a rolagem é um pouco mais
+   longa que o percurso (--rolagem, medido no JS). */
+.filme { --curva: linear(0, 0.0062, 0.0245, 0.0545, 0.0955, 0.1464, 0.2061, 0.273, 0.3455, 0.4218, 0.5, 0.5782, 0.6545, 0.727, 0.7939, 0.8536, 0.9045, 0.9455, 0.9755, 0.9938, 1); }
 @supports (animation-timeline: view()) {
     /* a faixa anda até a última foto encostar na borda direita; a foto desliza um pouco dentro da moldura */
-    .preso .faixa { animation: corre linear both; animation-timeline: --filme; animation-range: contain 0% contain 100%; }
-    .preso .filme-progresso { animation: enche linear both; animation-timeline: --filme; animation-range: contain 0% contain 100%; }
+    .preso .faixa { animation: corre var(--curva) both; animation-timeline: --filme; animation-range: contain 0% contain 100%; }
+    .preso .filme-progresso { animation: enche var(--curva) both; animation-timeline: --filme; animation-range: contain 0% contain 100%; }
     .preso .quadro img { animation: deriva linear both; animation-timeline: --filme; animation-range: contain 0% contain 100%; }
     /* na faixa de arrastar, a foto desliza dentro da moldura enquanto passa */
     .filme:not(.preso) .quadro img { animation: deriva linear both; animation-timeline: view(inline); }

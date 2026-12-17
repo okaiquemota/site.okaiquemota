@@ -109,11 +109,16 @@
     });
     var preso = function (f) { return f.el.classList.contains('preso'); };
     var topoDoPalco = function (f) { return parseFloat(getComputedStyle(f.palco).top) || 0; };
+    // a faixa sai e chega devagar (curva de seno, a mesma --curva do CSS). Como a curva corre mais no
+    // meio, a rolagem fica FOLGA vezes o percurso, para a velocidade do meio continuar parecida.
+    var FOLGA = 1.45;
+    var curva = function (p) { return (1 - Math.cos(Math.PI * p)) / 2; };
+    var desfazCurva = function (e) { return Math.acos(1 - 2 * e) / Math.PI; };
 
     function andaFilme(f) {
         if (preso(f)) {
             if (temLinhaDoTempo) return;
-            var p = f.percurso ? limita((topoDoPalco(f) - f.el.getBoundingClientRect().top) / f.percurso) : 0;
+            var p = f.percurso ? curva(limita((topoDoPalco(f) - f.el.getBoundingClientRect().top) / (f.percurso * FOLGA))) : 0;
             f.faixa.style.transform = 'translateX(' + (-p * f.percurso).toFixed(1) + 'px)';
             f.barra.style.transform = 'scaleX(' + (f.visto + p * (1 - f.visto)).toFixed(4) + ')';
         } else {
@@ -130,10 +135,12 @@
             f.percurso = Math.max(0, largura - f.palco.clientWidth);
             f.visto = largura ? limita(f.palco.clientWidth / largura) : 1;
             f.el.style.setProperty('--percurso', f.percurso + 'px');
+            f.el.style.setProperty('--rolagem', Math.round(f.percurso * FOLGA) + 'px');
             f.el.style.setProperty('--visto', f.visto.toFixed(4));
         } else {
             f.percurso = 0;
             f.el.style.removeProperty('--percurso');
+            f.el.style.removeProperty('--rolagem');
             f.el.style.removeProperty('--visto');
         }
         andaFilme(f);
@@ -150,7 +157,8 @@
         if (preso(f)) {
             var x = Math.min(f.percurso, Math.max(0, q.offsetLeft + q.offsetWidth / 2 - f.palco.clientWidth / 2));
             var inicio = f.el.getBoundingClientRect().top + window.scrollY - topoDoPalco(f);
-            window.scrollTo({ top: inicio + x, behavior: jeito });
+            var rolar = f.percurso ? desfazCurva(x / f.percurso) * f.percurso * FOLGA : 0;
+            window.scrollTo({ top: inicio + rolar, behavior: jeito });
         } else {
             q.scrollIntoView({ block: 'nearest', inline: 'center', behavior: jeito });
         }
