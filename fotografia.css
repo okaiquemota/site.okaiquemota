@@ -426,6 +426,8 @@ main:focus { outline: none; }
 
 /* Sobre: os parágrafos chegam um pouco depois do outro e o "guardar o que não volta" ganha um traço */
 .sobre-texto > :nth-child(2) { --atraso: 120ms; }
+.sobre-texto > :nth-child(3) { --atraso: 240ms; }
+.sobre-texto > :nth-child(4) { --atraso: 360ms; }
 .sobre-texto em { padding-bottom: 2px; background: linear-gradient(var(--tinta), var(--tinta)) 0 100% / 100% 1px no-repeat; }
 .js .sobre-texto [data-revela] em { background-size: 0 1px; transition: background-size 1.4s var(--suave) calc(var(--atraso, 0ms) + 700ms); }
 .js .sobre-texto .visivel em { background-size: 100% 1px; }
