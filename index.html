@@ -138,9 +138,9 @@
 
     <main id="conteudo" tabindex="-1">
         <!-- Capa: a mesma do orçamento, a foto com a assinatura por cima -->
-        <section class="capa" aria-labelledby="capa-titulo">
+        <section class="capa" aria-labelledby="capa-titulo" data-esconde-fixo>
             <figure class="capa-quadro">
-                <img src="img/kaique-1080.jpg" srcset="img/kaique-720.jpg 720w, img/kaique-1080.jpg 864w" sizes="(max-width: 640px) 60vw, 360px" alt="Kaique Mota de boné, fotografando com uma câmera Canon, em preto e branco" width="864" height="1080" fetchpriority="high">
+                <picture><source type="image/avif" srcset="img/kaique-720.avif 720w, img/kaique-1080.avif 864w" sizes="(max-width: 640px) 60vw, 360px"><img src="img/kaique-1080.jpg" srcset="img/kaique-720.jpg 720w, img/kaique-1080.jpg 864w" sizes="(max-width: 640px) 60vw, 360px" alt="Kaique Mota de boné, fotografando com uma câmera Canon, em preto e branco" width="864" height="1080" fetchpriority="high"></picture>
                 <!-- A assinatura se escreve na ordem em que a caneta passa: cada ponto do assinatura-tempo.png
                      tem o seu momento (o cinza) e o filtro só mostra os que já chegaram (o passo a passo está no README) -->
                 <svg class="assinatura" viewBox="0 0 1091 1162" role="img" aria-label="Assinatura do Kaique Mota" focusable="false">
@@ -189,14 +189,14 @@
             <article class="trabalho filme" aria-labelledby="trabalho-1">
                 <div class="filme-palco">
                     <div class="faixa">
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-11-1080.jpg" aria-label="Ampliar foto: Casal correndo de mãos dadas na grama"><img src="img/vs-11-1080.jpg" srcset="img/vs-11-720.jpg 720w, img/vs-11-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Casal correndo de mãos dadas na grama" width="1080" height="1350" loading="lazy" decoding="async"></button>
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-02-1280.jpg" aria-label="Ampliar foto: Os dois olhando para a câmera, ela com o braço apoiado no ombro dele"><img src="img/vs-ensaio-02-1280.jpg" srcset="img/vs-ensaio-02-640.jpg 640w, img/vs-ensaio-02-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Os dois olhando para a câmera, ela com o braço apoiado no ombro dele" width="1280" height="1600" loading="lazy" decoding="async"></button>
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-03-1080.jpg" aria-label="Ampliar foto: Detalhe de flores cor-de-rosa num galho"><img src="img/vs-03-1080.jpg" srcset="img/vs-03-720.jpg 720w, img/vs-03-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Detalhe de flores cor-de-rosa num galho" width="1080" height="1350" loading="lazy" decoding="async"></button>
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-16-1080.jpg" aria-label="Ampliar foto: Ela encostada no ombro dele, de olhos fechados"><img src="img/vs-16-1080.jpg" srcset="img/vs-16-720.jpg 720w, img/vs-16-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Ela encostada no ombro dele, de olhos fechados" width="1080" height="1350" loading="lazy" decoding="async"></button>
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-05-1280.jpg" aria-label="Ampliar foto: Frente a frente, ela segura o rosto dele com carinho enquanto ele a abraça pela cintura"><img src="img/vs-ensaio-05-1280.jpg" srcset="img/vs-ensaio-05-640.jpg 640w, img/vs-ensaio-05-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Frente a frente, ela segura o rosto dele com carinho enquanto ele a abraça pela cintura" width="1280" height="1600" loading="lazy" decoding="async"></button>
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-03-1280.jpg" aria-label="Ampliar foto: Ele a abraça por trás, diante de uma árvore com flores cor-de-rosa"><img src="img/vs-ensaio-03-1280.jpg" srcset="img/vs-ensaio-03-640.jpg 640w, img/vs-ensaio-03-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Ele a abraça por trás, diante de uma árvore com flores cor-de-rosa" width="1280" height="1600" loading="lazy" decoding="async"></button>
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-01-1280.jpg" aria-label="Ampliar foto: Ela de olhos fechados, com o rosto no ombro dele, que olha para ela"><img src="img/vs-ensaio-01-1280.jpg" srcset="img/vs-ensaio-01-640.jpg 640w, img/vs-ensaio-01-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Ela de olhos fechados, com o rosto no ombro dele, que olha para ela" width="1280" height="1600" loading="lazy" decoding="async"></button>
-                        <button class="quadro" type="button" data-revela data-grande="img/vs-08-1080.jpg" aria-label="Ampliar foto: Casal abraçado na luz do fim da tarde, ele beija a testa dela"><img src="img/vs-08-1080.jpg" srcset="img/vs-08-720.jpg 720w, img/vs-08-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Casal abraçado na luz do fim da tarde, ele beija a testa dela" width="1080" height="1350" loading="lazy" decoding="async"></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-11-1080.jpg" aria-label="Ampliar foto: Casal correndo de mãos dadas na grama"><picture><source type="image/avif" srcset="img/vs-11-720.avif 720w, img/vs-11-1080.avif 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-11-1080.jpg" srcset="img/vs-11-720.jpg 720w, img/vs-11-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Casal correndo de mãos dadas na grama" width="1080" height="1350" loading="lazy" decoding="async"></picture></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-02-1280.jpg" aria-label="Ampliar foto: Os dois olhando para a câmera, ela com o braço apoiado no ombro dele"><picture><source type="image/avif" srcset="img/vs-ensaio-02-640.avif 640w, img/vs-ensaio-02-1280.avif 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-ensaio-02-1280.jpg" srcset="img/vs-ensaio-02-640.jpg 640w, img/vs-ensaio-02-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Os dois olhando para a câmera, ela com o braço apoiado no ombro dele" width="1280" height="1600" loading="lazy" decoding="async"></picture></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-03-1080.jpg" aria-label="Ampliar foto: Detalhe de flores cor-de-rosa num galho"><picture><source type="image/avif" srcset="img/vs-03-720.avif 720w, img/vs-03-1080.avif 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-03-1080.jpg" srcset="img/vs-03-720.jpg 720w, img/vs-03-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Detalhe de flores cor-de-rosa num galho" width="1080" height="1350" loading="lazy" decoding="async"></picture></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-16-1080.jpg" aria-label="Ampliar foto: Ela encostada no ombro dele, de olhos fechados"><picture><source type="image/avif" srcset="img/vs-16-720.avif 720w, img/vs-16-1080.avif 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-16-1080.jpg" srcset="img/vs-16-720.jpg 720w, img/vs-16-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Ela encostada no ombro dele, de olhos fechados" width="1080" height="1350" loading="lazy" decoding="async"></picture></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-05-1280.jpg" aria-label="Ampliar foto: Frente a frente, ela segura o rosto dele com carinho enquanto ele a abraça pela cintura"><picture><source type="image/avif" srcset="img/vs-ensaio-05-640.avif 640w, img/vs-ensaio-05-1280.avif 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-ensaio-05-1280.jpg" srcset="img/vs-ensaio-05-640.jpg 640w, img/vs-ensaio-05-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Frente a frente, ela segura o rosto dele com carinho enquanto ele a abraça pela cintura" width="1280" height="1600" loading="lazy" decoding="async"></picture></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-03-1280.jpg" aria-label="Ampliar foto: Ele a abraça por trás, diante de uma árvore com flores cor-de-rosa"><picture><source type="image/avif" srcset="img/vs-ensaio-03-640.avif 640w, img/vs-ensaio-03-1280.avif 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-ensaio-03-1280.jpg" srcset="img/vs-ensaio-03-640.jpg 640w, img/vs-ensaio-03-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Ele a abraça por trás, diante de uma árvore com flores cor-de-rosa" width="1280" height="1600" loading="lazy" decoding="async"></picture></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-ensaio-01-1280.jpg" aria-label="Ampliar foto: Ela de olhos fechados, com o rosto no ombro dele, que olha para ela"><picture><source type="image/avif" srcset="img/vs-ensaio-01-640.avif 640w, img/vs-ensaio-01-1280.avif 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-ensaio-01-1280.jpg" srcset="img/vs-ensaio-01-640.jpg 640w, img/vs-ensaio-01-1280.jpg 1280w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Ela de olhos fechados, com o rosto no ombro dele, que olha para ela" width="1280" height="1600" loading="lazy" decoding="async"></picture></button>
+                        <button class="quadro" type="button" data-revela data-grande="img/vs-08-1080.jpg" aria-label="Ampliar foto: Casal abraçado na luz do fim da tarde, ele beija a testa dela"><picture><source type="image/avif" srcset="img/vs-08-720.avif 720w, img/vs-08-1080.avif 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)"><img src="img/vs-08-1080.jpg" srcset="img/vs-08-720.jpg 720w, img/vs-08-1080.jpg 1080w" sizes="(max-width: 699px) 76vw, calc(80vh - 180px)" alt="Casal abraçado na luz do fim da tarde, ele beija a testa dela" width="1080" height="1350" loading="lazy" decoding="async"></picture></button>
                     </div>
                     <div class="wrap">
                         <div class="legenda">
@@ -219,13 +219,13 @@
             <div class="entrega">
                 <div class="vitrine">
                     <figure class="celular celular-esq" data-revela>
-                        <img src="img/entrega-stories-600.jpg" srcset="img/entrega-stories-360.jpg 360w, img/entrega-stories-600.jpg 600w" sizes="(max-width: 640px) 40vw, 260px" alt="A imagem pronta para os stories, com a foto, os nomes do casal e a data" width="600" height="1298" loading="lazy" decoding="async">
+                        <picture><source type="image/avif" srcset="img/entrega-stories-360.avif 360w, img/entrega-stories-600.avif 600w" sizes="(max-width: 640px) 40vw, 260px"><img src="img/entrega-stories-600.jpg" srcset="img/entrega-stories-360.jpg 360w, img/entrega-stories-600.jpg 600w" sizes="(max-width: 640px) 40vw, 260px" alt="A imagem pronta para os stories, com a foto, os nomes do casal e a data" width="600" height="1298" loading="lazy" decoding="async"></picture>
                     </figure>
                     <figure class="celular celular-meio" data-revela>
-                        <img src="img/entrega-capa-600.jpg" srcset="img/entrega-capa-360.jpg 360w, img/entrega-capa-600.jpg 600w" sizes="(max-width: 640px) 40vw, 260px" alt="A capa da página de entrega de Vinícius &amp; Stefany no celular" width="600" height="1298" loading="lazy" decoding="async">
+                        <picture><source type="image/avif" srcset="img/entrega-capa-360.avif 360w, img/entrega-capa-600.avif 600w" sizes="(max-width: 640px) 40vw, 260px"><img src="img/entrega-capa-600.jpg" srcset="img/entrega-capa-360.jpg 360w, img/entrega-capa-600.jpg 600w" sizes="(max-width: 640px) 40vw, 260px" alt="A capa da página de entrega de Vinícius &amp; Stefany no celular" width="600" height="1298" loading="lazy" decoding="async"></picture>
                     </figure>
                     <figure class="celular celular-dir" data-revela>
-                        <img src="img/entrega-capitulo-600.jpg" srcset="img/entrega-capitulo-360.jpg 360w, img/entrega-capitulo-600.jpg 600w" sizes="(max-width: 640px) 40vw, 260px" alt="Um capítulo da página de entrega, com as fotos do ensaio em sequência" width="600" height="1298" loading="lazy" decoding="async">
+                        <picture><source type="image/avif" srcset="img/entrega-capitulo-360.avif 360w, img/entrega-capitulo-600.avif 600w" sizes="(max-width: 640px) 40vw, 260px"><img src="img/entrega-capitulo-600.jpg" srcset="img/entrega-capitulo-360.jpg 360w, img/entrega-capitulo-600.jpg 600w" sizes="(max-width: 640px) 40vw, 260px" alt="Um capítulo da página de entrega, com as fotos do ensaio em sequência" width="600" height="1298" loading="lazy" decoding="async"></picture>
                     </figure>
                 </div>
                 <div class="entrega-texto">
@@ -257,43 +257,43 @@
             </div>
             <ul class="servicos">
                 <li class="servico" id="casamento" data-revela>
-                    <h3 class="servico-nome">Casamento</h3>
+                    <h3 class="servico-nome"><a href="casamento/">Casamento</a></h3>
                     <p class="servico-frase">Do primeiro preparativo à última música: o seu dia contado com naturalidade e atenção aos detalhes.</p>
                     <p class="servico-horas rotulo">De 2h a 8h de cobertura</p>
                     <a class="link servico-quero" href="#contato" data-tipo="Casamento">Consultar data<span class="visualmente-escondido"> para Casamento</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dir"></use></svg></a>
                 </li>
                 <li class="servico" id="pre-wedding" data-revela>
-                    <h3 class="servico-nome">Pré-wedding</h3>
+                    <h3 class="servico-nome"><a href="pre-wedding/">Pré-wedding</a></h3>
                     <p class="servico-frase">O ensaio do casal antes do grande dia: para o save the date, o convite, o telão da festa ou só para guardar.</p>
                     <p class="servico-horas rotulo">De 1h a 2h30 de ensaio</p>
                     <a class="link servico-quero" href="#contato" data-tipo="Pré-wedding">Consultar data<span class="visualmente-escondido"> para Pré-wedding</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dir"></use></svg></a>
                 </li>
                 <li class="servico" id="festas" data-revela>
-                    <h3 class="servico-nome">Festas</h3>
+                    <h3 class="servico-nome"><a href="festas/">Festas</a></h3>
                     <p class="servico-frase">15 anos, chás, batizados, formaturas e confraternizações: celebrações que merecem ser lembradas.</p>
                     <p class="servico-horas rotulo">De 3h a 7h de cobertura</p>
                     <a class="link servico-quero" href="#contato" data-tipo="Festa">Consultar data<span class="visualmente-escondido"> para Festas</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dir"></use></svg></a>
                 </li>
                 <li class="servico" id="aniversarios" data-revela>
-                    <h3 class="servico-nome">Aniversários</h3>
+                    <h3 class="servico-nome"><a href="aniversarios/">Aniversários</a></h3>
                     <p class="servico-frase">Do primeiro aninho aos 80: festa em casa, salão ou buffet.</p>
                     <p class="servico-horas rotulo">De 2h a 4h de cobertura</p>
                     <a class="link servico-quero" href="#contato" data-tipo="Aniversário">Consultar data<span class="visualmente-escondido"> para Aniversários</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dir"></use></svg></a>
                 </li>
                 <li class="servico" id="making-of" data-revela>
-                    <h3 class="servico-nome">Making of</h3>
+                    <h3 class="servico-nome"><a href="making-of/">Making of</a></h3>
                     <p class="servico-frase">Os preparativos de noivas, debutantes e formandas: cabelo, maquiagem, vestido e a ansiedade boa antes da festa.</p>
                     <p class="servico-horas rotulo">De 1h30 a 3h30 de cobertura</p>
                     <a class="link servico-quero" href="#contato" data-tipo="Making of">Consultar data<span class="visualmente-escondido"> para Making of</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dir"></use></svg></a>
                 </li>
                 <li class="servico" id="ensaios" data-revela>
-                    <h3 class="servico-nome">Ensaios</h3>
+                    <h3 class="servico-nome"><a href="ensaios/">Ensaios</a></h3>
                     <p class="servico-frase">Individual, casal, gestante, família ou 15 anos: um momento só seu, sem pressa.</p>
                     <p class="servico-horas rotulo">De 1h a 2h de ensaio</p>
                     <a class="link servico-quero" href="#contato" data-tipo="Ensaio">Consultar data<span class="visualmente-escondido"> para Ensaios</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dir"></use></svg></a>
                 </li>
                 <li class="servico" id="marcas" data-revela>
-                    <h3 class="servico-nome">Marcas e negócios</h3>
+                    <h3 class="servico-nome"><a href="marcas/">Marcas e negócios</a></h3>
                     <p class="servico-frase">Para lojas, restaurantes, clínicas e profissionais mostrarem o que fazem de melhor.</p>
                     <p class="servico-horas rotulo">De 40 min a 1h30 de sessão</p>
                     <a class="link servico-quero" href="#contato" data-tipo="Marca ou negócio">Consultar data<span class="visualmente-escondido"> para Marcas e negócios</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dir"></use></svg></a>
@@ -385,7 +385,7 @@
             </div>
         </section>
 
-        <section class="secao wrap" id="contato" aria-labelledby="contato-titulo">
+        <section class="secao wrap" id="contato" aria-labelledby="contato-titulo" data-esconde-fixo>
             <div class="cabeca" data-revela>
                 <h2 class="titulo" id="contato-titulo">Consultar data</h2>
                 <p class="sub">Preencha e a mensagem já sai pronta no WhatsApp.</p>
@@ -427,7 +427,11 @@
         </section>
     </main>
 
-    <footer class="base wrap">
+    <!-- No celular, depois da capa, o "Consultar data" fica preso no pé da tela (some perto do formulário).
+         Sem JavaScript ele não aparece: o menu já leva pro Contato -->
+    <a class="botao fixo-contato" id="fixo-contato" href="#contato" hidden>Consultar data</a>
+
+    <footer class="base wrap" data-esconde-fixo>
         <a href="https://wa.me/5516982157266?text=Oi%2C%20Kaique%21%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp (16) 98215-7266<span class="visualmente-escondido"> (abre em nova aba)</span></a>
         <a href="mailto:contato@okaiquemota.com.br">contato@okaiquemota.com.br</a>
         <a href="https://www.instagram.com/okaiquemota" target="_blank" rel="noopener">@okaiquemota<span class="visualmente-escondido"> (abre em nova aba)</span></a>

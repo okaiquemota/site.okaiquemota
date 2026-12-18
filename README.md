@@ -19,6 +19,8 @@ Em `painel/` fica o painel de clientes da fotografia (cadastro, trabalhos, pagam
 │                          e compartilhar.jpg (a prévia quando o link é mandado no WhatsApp, 1200×630)
 ├── entrega/               o motor das páginas de entrega de fotos (veja entrega/README.md)
 ├── vinicius-e-stefany/    a entrega do casamento de Vinícius & Stefany (evento.json; as fotos ficam no R2)
+├── casamento/, pre-wedding/, festas/, aniversarios/, making-of/, ensaios/, marcas/
+│                          uma página por serviço, pro Google (geradas pelo ferramentas/paginas-servico.py)
 ├── eu/index.html          a página pessoal
 ├── fotografia/            só os redirecionamentos dos endereços antigos (não apague)
 ├── 404.html               a página de "não encontrado" (o GitHub mostra pra qualquer endereço que não existe)
@@ -38,7 +40,7 @@ Em `painel/` fica o painel de clientes da fotografia (cadastro, trabalhos, pagam
         └── compartilhar.jpg   a prévia da /eu no WhatsApp e nas redes (1200×630)
 ```
 
-Em `/<trabalho>/` ficam as **páginas de entrega**: a revista de cada casal (ou 15 anos, ou ensaio) com as fotos prontas, capítulos, visor, favoritas para o álbum e stories. Cada trabalho é só uma pasta com um `evento.json` e as fotos; o motor é o mesmo para todos. As fotos das entregas não ficam aqui: ficam no R2 da Cloudflare, em https://fotos.okaiquemota.com.br (o bucket `fotos-okaiquemota`). O passo a passo para criar uma está em [`entrega/README.md`](entrega/README.md). A primeira é https://okaiquemota.com.br/vinicius-e-stefany/, que virou a página de portfólio do casal: está ligada em "Trabalhos" ("Ver a história"), entra no Google e não tem as partes de cliente (seleção para o álbum e pasta para baixar). Uma entrega só para os noivos leva `<meta name="robots" content="noindex, nofollow">` e fica fora do `sitemap.xml`. O nome da pasta não pode ser um dos que o site já usa: `eu`, `img`, `fontes`, `entrega`, `assets`, `fotografia` e `painel`.
+Em `/<trabalho>/` ficam as **páginas de entrega**: a revista de cada casal (ou 15 anos, ou ensaio) com as fotos prontas, capítulos, visor, favoritas para o álbum e stories. Cada trabalho é só uma pasta com um `evento.json` e as fotos; o motor é o mesmo para todos. As fotos das entregas não ficam aqui: ficam no R2 da Cloudflare, em https://fotos.okaiquemota.com.br (o bucket `fotos-okaiquemota`). O passo a passo para criar uma está em [`entrega/README.md`](entrega/README.md). A primeira é https://okaiquemota.com.br/vinicius-e-stefany/, que virou a página de portfólio do casal: está ligada em "Trabalhos" ("Ver a história"), entra no Google e não tem as partes de cliente (seleção para o álbum e pasta para baixar). Uma entrega só para os noivos leva `<meta name="robots" content="noindex, nofollow">` e fica fora do `sitemap.xml`. O nome da pasta não pode ser um dos que o site já usa: `eu`, `img`, `fontes`, `entrega`, `assets`, `fotografia`, `painel` e os dos serviços (`casamento`, `pre-wedding`, `festas`, `aniversarios`, `making-of`, `ensaios` e `marcas`).
 
 O site não tem build nem dependência. Pra rodar no computador: `python3 -m http.server 8000`.
 
@@ -51,6 +53,8 @@ Substitua `assets/img/kaique.jpg` por outra com o mesmo nome. Se mudar o tamanho
 Cada trabalho é um filme: um `<article class="trabalho filme">` na seção `#trabalhos` do `index.html`. No computador, a faixa de fotos fica parada na tela e corre de lado enquanto a página desce; no celular (e pra quem pediu menos movimento no aparelho), ela se arrasta com o dedo. A linha embaixo enche conforme as fotos passam. Clicando numa foto, ela cresce até a tela cheia (o visor) e, ao fechar, volta pro lugar dela.
 
 Pra um trabalho novo, copie o `<article>` inteiro logo abaixo do título da seção (o mais novo fica em cima) e troque o nome, o tipo, o link e as fotos. Cada foto é um `<button class="quadro">` dentro da `.faixa`; nele, troque o `src`, o `srcset`, o `data-grande` (a versão grande que abre no visor), o `alt` e o `aria-label`. De 6 a 10 fotos fica bom; todas em pé, 4:5. As fotos ficam em `img/`: `-1080.jpg` com 1080×1350 e `-720.jpg` com 720×900 (ou o par `-1280`/`-640`, como as do ensaio de Vinícius & Stefany). Mesmo as que também estão numa entrega ganham uma cópia aqui, porque a página principal só carrega arquivos do próprio site. O `width` e o `height` de cada `<img>` são os da versão grande. Mais de um trabalho funciona, mas cada um vira um filme: dois ou três seguidos ainda ficam bons.
+
+Cada foto também tem a versão AVIF (`-1080.avif`, `-720.avif`), uns 40% menor: o `<img>` fica dentro de um `<picture>` com um `<source type="image/avif">` antes, e o navegador escolhe. Depois de colocar ou trocar fotos em `img/`, rode `python3 ferramentas/fotos-avif.py` (precisa de `pip install pillow`), que gera só os `.avif` que faltam. O visor abre a versão grande em AVIF quando o navegador já usou AVIF na miniatura.
 
 Antes de publicar, duas coisas:
 
@@ -73,9 +77,19 @@ A seção "A entrega" (entre "Trabalhos" e "Serviços") mostra o diferencial: tr
 - As telas são `img/entrega-stories`, `entrega-capa` e `entrega-capitulo`, cada uma em `-600.jpg` e `-360.jpg`, sempre na proporção da tela do iPhone (390 × 844, ou 780 × 1688 em 2x), já com a barra de status (9:41, sinal e bateria) em cima. Todas preenchem a tela inteira, sem faixas pretas: o stories foi gerado na altura da tela (o fundo e a moldura vão até embaixo) e no capítulo o header da entrega continua por trás da ilha, até o topo da tela.
 - Pra trocar por outra entrega: capture no modo celular do navegador com a tela inteira em 390 × 844 (no emulador de "iPhone" do Chrome a área visível é menor; ajuste a altura). **Nunca estique a captura pra caber**: se ela tiver outra altura, ponha uma faixa em cima (a barra de status) em vez de esticar, senão as fotos ficam amassadas. Confirme com o casal que as fotos podem aparecer no site.
 
+## O "Consultar data" preso no pé da tela
+
+No celular, depois que a capa sai da tela, um botão "Consultar data" fica preso no pé da tela. Ele some quando aparece na tela qualquer parte marcada com `data-esconde-fixo` (a capa, o formulário e o rodapé). No computador ele não aparece: o menu já mostra tudo.
+
 ## Os serviços
 
 Cada tipo de foto é uma linha `<li class="servico">` em "Serviços" (`index.html`): o nome, a frase, as horas (do menor ao maior pacote) e o "Consultar data", que já deixa o tipo escolhido no formulário (o `data-tipo` precisa ser igual a uma das opções do "Tipo de foto"). O `id` da linha é o endereço do serviço (`/#casamento`). Os pacotes de cada um, com o que incluem e os valores, não aparecem no site: vão pelo WhatsApp. As regras detalhadas (hora adicional, RAW, remarcação) ficam no contrato.
+
+### As páginas de serviço
+
+Cada serviço também tem a sua página (`/casamento/`, `/pre-wedding/`, `/festas/`, `/aniversarios/`, `/making-of/`, `/ensaios/` e `/marcas/`), feita pra aparecer no Google quando alguém busca "fotógrafo de casamento em Ribeirão Preto". Na lista de "Serviços", o nome de cada um leva pra página dele. Cada página tem o título, a frase, as horas, um texto, fotos (quando tem), "Como funciona", as perguntas daquele serviço e o "Consultar data", que volta pro formulário da página principal com o tipo de foto já escolhido (`/?tipo=Casamento#contato`).
+
+Essas páginas não se editam à mão: os textos, as fotos e as perguntas ficam em `ferramentas/paginas-servico.py`. Mudou algo? Mude lá e rode `python3 ferramentas/paginas-servico.py`, que reescreve as sete. As horas e as frases também estão na lista da página principal: mudou uma, mude a outra. Quando tiver fotos de festa, aniversário, making of ou marca, ponha na lista `fotos` do serviço (enquanto não tem, a página manda pro Instagram).
 
 ## Perguntas frequentes
 
